@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "an-veille"
+version = "0.1.0"
+description = "Veille locale des amendements de l'Assemblée nationale"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "an-veille contributors"}]
+dependencies = [
+  "typer>=0.12",
+  "requests>=2.31",
+  "pandas>=2.2",
+  "openpyxl>=3.1",
+  "pyyaml>=6.0",
+  "rapidfuzz>=3.9",
+  "python-dateutil>=2.9",
+  "rich>=13.7"
+]
+
+[project.scripts]
+an-veille = "an_veille.cli:app"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "pytest-cov>=5.0",
+  "black>=24.4",
+  "ruff>=0.5"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = "-q --cov=an_veille --cov-report=term-missing"
+testpaths = ["tests"]

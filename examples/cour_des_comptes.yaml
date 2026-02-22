@@ -1,0 +1,23 @@
+name: Cour des comptes
+rules:
+  - label: Références institutionnelles directes
+    termes_exact:
+      - Cour des comptes
+    expressions:
+      - "\\bcour des comptes\\b"
+      - "\\brue cambon\\b"
+    synonymes:
+      - magistrats financiers
+      - sages de la rue Cambon
+      - rue Cambon
+    niveau_base: important
+    ponderations:
+      terme: 12
+      expression: 14
+      synonyme: 10
+    surclassement:
+      - patterns:
+          - Cour des comptes
+          - rue Cambon
+        fenetre_mots: 30
+        niveau: critique
